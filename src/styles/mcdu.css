@@ -1,0 +1,494 @@
+/* A320 MCDU Styling - CFM LEAP-1A Standard */
+
+/* Import B612 Font - Airbus Standard Font */
+@import url('https://fonts.googleapis.com/css2?family=B612+Mono:wght@400;700&family=B612:wght@400;700&display=swap');
+
+/* MCDU Container */
+.mcdu-container {
+  font-family: 'B612 Mono', 'Roboto Mono', 'Courier New', monospace;
+  letter-spacing: 0.05em;
+  background: #1a1a1a;
+  border-radius: 12px;
+  padding: 0;
+  width: 100%;
+  max-width: 520px;
+  margin: 0 auto;
+}
+
+/* MCDU Bezel */
+.mcdu-bezel {
+  background: linear-gradient(145deg, #2a2a2a, #1f1f1f);
+  border: 3px solid #3a3a3a;
+  border-radius: 8px;
+  box-shadow:
+    inset 0 2px 4px rgba(0, 0, 0, 0.5),
+    0 4px 12px rgba(0, 0, 0, 0.4);
+  padding: 8px;
+}
+
+/* MCDU Layout */
+.mcdu-layout {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+/* Display Section with LSKs */
+.mcdu-display-section {
+  display: flex;
+  gap: 4px;
+  align-items: stretch;
+}
+
+.mcdu-screen-wrapper {
+  flex: 1;
+  min-width: 0;
+}
+
+/* Keyboard Section */
+.mcdu-keyboard-section {
+  width: 100%;
+}
+
+/* MCDU Screen - Fixed Aviation-Grade Dimensions */
+/* A320 MCDU has exactly 14 lines: 1 title + 6 label-value pairs + scratchpad */
+.mcdu-screen {
+  background: #0a0a0a;
+  background-image:
+    repeating-linear-gradient(0deg,
+      rgba(34, 197, 94, 0.03) 0px,
+      transparent 1px,
+      transparent 2px,
+      rgba(34, 197, 94, 0.03) 3px);
+  border: 2px solid #1a1a1a;
+  border-radius: 4px;
+  /* FIXED HEIGHT - Aviation grade consistency */
+  height: 280px;
+  min-height: 280px;
+  max-height: 280px;
+  padding: 8px 12px;
+  position: relative;
+  overflow: hidden;
+  /* Ensure content doesn't expand the container */
+  display: flex;
+  flex-direction: column;
+}
+
+/* CRT Glow Effect */
+.mcdu-screen::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: radial-gradient(ellipse at center, rgba(34, 197, 94, 0.12) 0%, transparent 70%);
+  pointer-events: none;
+  z-index: 1;
+}
+
+.mcdu-screen::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  box-shadow: inset 0 0 20px rgba(34, 197, 94, 0.15);
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* Screen Content - Fixed Area */
+.mcdu-content {
+  position: relative;
+  z-index: 3;
+  font-size: 14px;
+  line-height: 1.5;
+  font-family: 'B612 Mono', monospace;
+  /* Fixed height to prevent expansion */
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+}
+
+/* Text Colors - A320 Standard */
+.mcdu-text-white {
+  color: #FFFFFF;
+}
+
+.mcdu-text-green {
+  color: #22C55E;
+  text-shadow: 0 0 2px rgba(34, 197, 94, 0.5);
+}
+
+.mcdu-text-cyan {
+  color: #00FFFF;
+  text-shadow: 0 0 2px rgba(0, 255, 255, 0.5);
+}
+
+.mcdu-text-magenta {
+  color: #FF00FF;
+  text-shadow: 0 0 2px rgba(255, 0, 255, 0.5);
+}
+
+.mcdu-text-amber {
+  color: #F59E0B;
+  text-shadow: 0 0 2px rgba(245, 158, 11, 0.5);
+}
+
+.mcdu-text-red {
+  color: #EF4444;
+  text-shadow: 0 0 2px rgba(239, 68, 68, 0.5);
+}
+
+/* Scratchpad */
+.mcdu-scratchpad {
+  background: #000000;
+  border: 1px solid rgba(34, 197, 94, 0.3);
+  padding: 8px 10px;
+  font-size: 17px;
+  min-height: 34px;
+  font-family: 'B612 Mono', monospace;
+  letter-spacing: 0.08em;
+  margin-top: 6px;
+  position: relative;
+  font-weight: 700;
+}
+
+.mcdu-scratchpad-error {
+  animation: scratchpad-shake 0.4s ease-in-out;
+  border-color: #F59E0B;
+}
+
+@keyframes scratchpad-shake {
+
+  0%,
+  100% {
+    transform: translateX(0);
+  }
+
+  10%,
+  30%,
+  50%,
+  70%,
+  90% {
+    transform: translateX(-4px);
+  }
+
+  20%,
+  40%,
+  60%,
+  80% {
+    transform: translateX(4px);
+  }
+}
+
+.mcdu-scratchpad-cursor {
+  display: inline-block;
+  width: 8px;
+  height: 18px;
+  background: #00FFFF;
+  animation: cursor-blink 1s step-end infinite;
+  margin-left: 2px;
+}
+
+@keyframes cursor-blink {
+
+  0%,
+  50% {
+    opacity: 1;
+  }
+
+  51%,
+  100% {
+    opacity: 0;
+  }
+}
+
+/* LSK Buttons */
+.mcdu-lsk {
+  background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+  border: 2px solid #3a3a3a;
+  border-radius: 3px;
+  padding: 8px 6px;
+  min-width: 44px;
+  min-height: 36px;
+  cursor: pointer;
+  transition: all 0.1s ease;
+  font-size: 11px;
+  color: #00FFFF;
+  font-weight: bold;
+  text-align: center;
+  user-select: none;
+  font-family: 'B612', sans-serif;
+  letter-spacing: 0.05em;
+}
+
+.mcdu-lsk:hover {
+  background: linear-gradient(145deg, #3a3a3a, #252525);
+  border-color: #4a4a4a;
+  box-shadow: 0 0 8px rgba(0, 255, 255, 0.3);
+}
+
+.mcdu-lsk:active {
+  background: linear-gradient(145deg, #1a1a1a, #0f0f0f);
+  transform: translateY(1px);
+}
+
+.mcdu-lsk.active {
+  border-color: #F59E0B;
+  box-shadow: 0 0 12px rgba(245, 158, 11, 0.5);
+}
+
+/* Keyboard Container */
+.mcdu-keyboard-container {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+  width: 100%;
+}
+
+/* Function Keys Row */
+.mcdu-function-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* Main Keys Grid */
+.mcdu-main-keys {
+  display: flex;
+  gap: 12px;
+  justify-content: space-between;
+}
+
+.mcdu-alpha-section,
+.mcdu-numeric-section {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.mcdu-key-row {
+  display: flex;
+  gap: 4px;
+}
+
+/* Navigation Keys Row */
+.mcdu-nav-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* Special Keys Row */
+.mcdu-special-row {
+  display: flex;
+  gap: 6px;
+  justify-content: center;
+}
+
+/* Keyboard Keys */
+.mcdu-key {
+  background: linear-gradient(145deg, #3a3a3a, #252525);
+  border: 2px solid #4a4a4a;
+  border-radius: 3px;
+  padding: 10px;
+  min-width: 46px;
+  min-height: 42px;
+  cursor: pointer;
+  transition: all 0.08s ease;
+  font-size: 15px;
+  font-weight: bold;
+  color: #FFFFFF;
+  text-align: center;
+  user-select: none;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-family: 'B612', sans-serif;
+  letter-spacing: 0.03em;
+}
+
+.mcdu-key-alpha,
+.mcdu-key-numeric {
+  min-width: 46px;
+  min-height: 42px;
+  font-size: 15px;
+}
+
+.mcdu-key-nav {
+  min-width: 95px;
+  font-size: 12px;
+  padding: 10px 14px;
+  font-family: 'B612', sans-serif;
+}
+
+.mcdu-key:hover {
+  background: linear-gradient(145deg, #4a4a4a, #303030);
+  border-color: #5a5a5a;
+}
+
+.mcdu-key:active {
+  background: linear-gradient(145deg, #252525, #1a1a1a);
+  transform: scale(0.95);
+  box-shadow: inset 0 2px 4px rgba(0, 0, 0, 0.5);
+}
+
+.mcdu-key-function {
+  background: linear-gradient(145deg, #2a4a2a, #1a3a1a);
+  border-color: #3a5a3a;
+  color: #22C55E;
+  min-width: 70px;
+  font-size: 11px;
+  padding: 8px 10px;
+}
+
+.mcdu-key-function:hover {
+  background: linear-gradient(145deg, #3a5a3a, #254a25);
+  border-color: #4a6a4a;
+}
+
+.mcdu-key-special {
+  background: linear-gradient(145deg, #4a3a2a, #3a2a1a);
+  border-color: #5a4a3a;
+  color: #F59E0B;
+  min-width: 80px;
+  font-size: 11px;
+}
+
+.mcdu-key-special:hover {
+  background: linear-gradient(145deg, #5a4a3a, #4a3a25);
+  border-color: #6a5a4a;
+}
+
+/* Page Title */
+.mcdu-page-title {
+  text-align: center;
+  border-bottom: 1px solid rgba(34, 197, 94, 0.3);
+  padding-bottom: 8px;
+  margin-bottom: 12px;
+  font-size: 16px;
+  font-weight: bold;
+}
+
+/* Field Line */
+.mcdu-field-line {
+  display: flex;
+  justify-content: space-between;
+  margin: 4px 0;
+  font-size: 13px;
+  /* Fixed height for each line */
+  min-height: 28px;
+  height: 28px;
+  align-items: center;
+}
+
+.mcdu-field-line.selected {
+  background: rgba(245, 158, 11, 0.2);
+  outline: 1px solid rgba(245, 158, 11, 0.5);
+}
+
+/* MCDU Page Wrapper - Aviation-Grade Consistent Layout */
+.mcdu-page {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  /* Ensure content fills available space */
+  flex: 1;
+}
+
+/* Page Content Lines Container - exactly 6 lines */
+.mcdu-page-lines {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  /* Distribute space evenly for 6 lines */
+  justify-content: space-between;
+}
+
+/* Individual MCDU Line - fixed height */
+.mcdu-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  min-height: 32px;
+  height: 32px;
+  padding: 0 2px;
+}
+
+/* Line Label (small text above values) */
+.mcdu-line-label {
+  font-size: 11px;
+  color: #ffffff;
+  opacity: 0.7;
+}
+
+/* Line Value (main data) */
+.mcdu-line-value {
+  font-size: 14px;
+  font-weight: bold;
+}
+
+/* Grid Layout for MCDU Content */
+.mcdu-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px 12px;
+  flex: 1;
+}
+
+/* Format Error Message */
+.mcdu-format-error {
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: rgba(0, 0, 0, 0.9);
+  border: 2px solid #F59E0B;
+  padding: 16px 24px;
+  border-radius: 8px;
+  font-size: 18px;
+  color: #F59E0B;
+  font-weight: bold;
+  animation: format-error-appear 0.3s ease-out;
+  z-index: 100;
+}
+
+@keyframes format-error-appear {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(0.8);
+  }
+
+  100% {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1);
+  }
+}
+
+/* Accessibility */
+.mcdu-lsk:focus-visible,
+.mcdu-key:focus-visible {
+  outline: 2px solid #00FFFF;
+  outline-offset: 2px;
+}
+
+/* Screen transitions */
+.mcdu-screen-transition-enter {
+  animation: screen-fade-in 0.2s ease-out;
+}
+
+@keyframes screen-fade-in {
+  from {
+    opacity: 0;
+    transform: translateY(-4px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}

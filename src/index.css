@@ -1,0 +1,290 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@font-face {
+  font-family: "HoneywellMCDU";
+  src: url("/fonts/HoneywellMCDU.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "HoneywellMCDUSmall";
+  src: url("/fonts/HoneywellMCDUSmall.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "ECAMFontRegular";
+  src: url("/fonts/ECAMFontRegular.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: "AirbusFCU";
+  src: url("/fonts/AirbusFCU.ttf") format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+@layer base {
+  :root {
+    --background: 0 0% 100%;
+    --foreground: 222.2 84% 4.9%;
+
+    --card: 0 0% 100%;
+    --card-foreground: 222.2 84% 4.9%;
+
+    --popover: 0 0% 100%;
+    --popover-foreground: 222.2 84% 4.9%;
+
+    --primary: 222.2 47.4% 11.2%;
+    --primary-foreground: 210 40% 98%;
+
+    --secondary: 210 40% 96.1%;
+    --secondary-foreground: 222.2 47.4% 11.2%;
+
+    --muted: 210 40% 96.1%;
+    --muted-foreground: 215.4 16.3% 46.9%;
+
+    --accent: 210 40% 96.1%;
+    --accent-foreground: 222.2 47.4% 11.2%;
+
+    --destructive: 0 84.2% 60.2%;
+    --destructive-foreground: 210 40% 98%;
+
+    --border: 214.3 31.8% 91.4%;
+    --input: 214.3 31.8% 91.4%;
+    --ring: 222.2 84% 4.9%;
+
+    --radius: 0.5rem;
+
+    --sidebar-background: 0 0% 98%;
+
+    --sidebar-foreground: 240 5.3% 26.1%;
+
+    --sidebar-primary: 240 5.9% 10%;
+
+    --sidebar-primary-foreground: 0 0% 98%;
+
+    --sidebar-accent: 240 4.8% 95.9%;
+
+    --sidebar-accent-foreground: 240 5.9% 10%;
+
+    --sidebar-border: 220 13% 91%;
+
+    --sidebar-ring: 217.2 91.2% 59.8%;
+  }
+
+  .dark {
+    --background: 0 0% 4%;
+    --foreground: 0 0% 98%;
+
+    --card: 0 0% 6%;
+    --card-foreground: 0 0% 98%;
+
+    --popover: 0 0% 4%;
+    --popover-foreground: 0 0% 98%;
+
+    --primary: 207 90% 54%;
+    --primary-foreground: 0 0% 98%;
+
+    --secondary: 0 0% 14%;
+    --secondary-foreground: 0 0% 98%;
+
+    --muted: 0 0% 20%;
+    --muted-foreground: 0 0% 65%;
+
+    --accent: 207 90% 54%;
+    --accent-foreground: 0 0% 98%;
+
+    --destructive: 0 84% 60%;
+    --destructive-foreground: 0 0% 98%;
+
+    --border: 0 0% 20%;
+    --input: 0 0% 20%;
+    --ring: 207 90% 54%;
+    --sidebar-background: 0 0% 6%;
+    --sidebar-foreground: 0 0% 95%;
+    --sidebar-primary: 207 90% 54%;
+    --sidebar-primary-foreground: 0 0% 98%;
+    --sidebar-accent: 0 0% 15%;
+    --sidebar-accent-foreground: 0 0% 95%;
+    --sidebar-border: 0 0% 15%;
+    --sidebar-ring: 207 90% 54%;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground overflow-hidden;
+  }
+
+  html,
+  body,
+  #root {
+    @apply h-screen w-screen overflow-hidden;
+  }
+}
+
+/* Airbus A320neo Authentic Theme Tokens */
+:root {
+  /* Authentic Airbus Cockpit Colors */
+  --cockpit-primary: 207 90% 54%;
+  /* #1e90ff - Airbus blue */
+  --cockpit-background: 0 0% 4%;
+  /* #0a0a0a - Dark cockpit background */
+  --cockpit-panel: 0 0% 6%;
+  /* #0f0f0f - Main panel background */
+  --cockpit-dark: 0 0% 2%;
+  /* #050505 - Deep black */
+  --cockpit-bezel: 0 0% 15%;
+  /* #262626 - Bezel/frame color */
+  --cockpit-border: 0 0% 20%;
+  /* #333333 - Border color */
+
+  /* Authentic Airbus Display Colors (Exact Standards) */
+  --display-green: 142 71% 45%;
+  /* #22c55e - FMS green */
+  --display-cyan: 186 100% 50%;
+  /* #00bfff - Managed/active cyan */
+  --display-magenta: 300 100% 70%;
+  /* #ff66ff - Selected/pilot magenta */
+  --display-amber: 38 92% 50%;
+  /* #f59e0b - Caution amber */
+  --display-red: 0 84% 60%;
+  /* #ef4444 - Warning red */
+  --display-white: 0 0% 95%;
+  /* #f2f2f2 - Standard white text */
+
+  /* PFD/ND Background Colors */
+  --pfd-background: 0 0% 2%;
+  /* #050505 - Near-black PFD background */
+  --pfd-sky: 210 100% 40%;
+  /* #0066cc - Sky blue */
+  --pfd-ground: 30 60% 25%;
+  /* #664422 - Ground brown */
+
+  /* MCDU/FMS Colors */
+  --mcdu-background: 0 0% 0%;
+  /* #000000 - Pure black */
+  --mcdu-text: 142 71% 45%;
+  /* #22c55e - Green on black */
+  --mcdu-bezel: 0 0% 8%;
+  /* #141414 - MCDU frame */
+
+  /* FCU Colors */
+  --fcu-background: 0 0% 10%;
+  /* #1a1a1a - FCU panel */
+  --fcu-display: 0 0% 5%;
+  /* #0d0d0d - FCU display background */
+  --fcu-text: 42 100% 70%;
+  /* #ffcc33 - FCU amber display */
+  --fcu-button: 0 0% 15%;
+  /* #262626 - Button surface */
+  --fcu-active: 186 100% 50%;
+  /* #00bfff - Active mode cyan */
+
+  /* Transitions (Airbus Standard Timing) */
+  --transition-mode: all 0.15s ease-out;
+  --transition-display: all 0.05s linear;
+  --transition-smooth: all 0.2s cubic-bezier(0.4, 0, 0.2, 1);
+
+  /* Shadows and Effects */
+  --shadow-panel: 0 4px 20px rgba(0, 0, 0, 0.5);
+  --shadow-display: inset 0 2px 8px rgba(0, 0, 0, 0.6);
+  --glow-green: 0 0 8px rgba(34, 197, 94, 0.3);
+  --glow-cyan: 0 0 8px rgba(0, 191, 255, 0.4);
+  --glow-amber: 0 0 8px rgba(245, 158, 11, 0.4);
+}
+
+/* Aviation-Grade Display Fonts */
+.fms-display {
+  font-family: 'HoneywellMCDU', monospace;
+  letter-spacing: normal;
+  font-weight: normal;
+  -webkit-font-smoothing: none;
+  -moz-osx-font-smoothing: none;
+}
+
+/* PFD/ND Display Font */
+.pfd-text {
+  font-family: 'ECAMFontRegular', monospace;
+  font-weight: normal;
+  letter-spacing: normal;
+  -webkit-font-smoothing: none;
+}
+
+/* MCDU Monospace Font */
+.mcdu-text {
+  font-family: 'HoneywellMCDU', monospace;
+  font-weight: normal;
+  letter-spacing: normal;
+  line-height: 1.0;
+}
+
+/* FCU Display Font */
+.font-fcu {
+  font-family: 'AirbusFCU', monospace;
+  font-weight: normal;
+  letter-spacing: normal;
+}
+
+.disp.hide-scrollbar {
+  -ms-overflow-style: none;  /* IE and Edge */
+  scrollbar-width: none;  /* Firefox */
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none; /* Chrome, Safari and Opera */
+}
+
+/* Realistic Display Effects */
+.display-screen {
+  background: hsl(var(--pfd-background));
+  box-shadow: var(--shadow-display);
+  border: 2px solid hsl(var(--cockpit-bezel));
+}
+
+.display-glow-green {
+  text-shadow: var(--glow-green);
+}
+
+.display-glow-cyan {
+  text-shadow: var(--glow-cyan);
+}
+
+.display-glow-amber {
+  text-shadow: var(--glow-amber);
+}
+
+/* Panel Surface Realism */
+.panel-surface {
+  background: linear-gradient(135deg,
+      hsl(var(--cockpit-panel)) 0%,
+      hsl(var(--cockpit-background)) 100%);
+  box-shadow: var(--shadow-panel);
+}
+
+/* Scanline Effect for CRT-style Displays */
+.scanline-effect::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(to bottom,
+      transparent 50%,
+      rgba(0, 0, 0, 0.1) 50%);
+  background-size: 100% 4px;
+  pointer-events: none;
+  z-index: 10;
+}
